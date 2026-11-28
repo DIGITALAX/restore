@@ -1,5 +1,5 @@
 "use client";
-import { REWIND_FLOW } from "../../../lib/restore";
+import { REWIND_FLOW, REWIND_NAME, REWIND_URL } from "../../../lib/restore";
 import useLang from "../../Common/hooks/useLang";
 import Prose from "../../Common/modules/Prose";
 
@@ -15,6 +15,15 @@ export default function RebuildEntry() {
         {t("nav.rewind")}
       </div>
       <Prose prefix="rwd" flow={REWIND_FLOW} />
+      <a
+        href={REWIND_URL}
+        target="_blank"
+        rel="noreferrer"
+        dir="ltr"
+        className="flex relative w-fit px-1 mt-3 uppercase crt-on"
+      >
+        {`> ${REWIND_NAME}`}
+      </a>
     </div>
   );
 }

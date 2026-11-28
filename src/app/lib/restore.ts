@@ -148,6 +148,8 @@ export const EXIT_SLOTS = { unstake: 6 };
 
 export const FAREWELL_FLOW: string[] = flow(["ttttttttt"]);
 
+export const REWIND_URL = "https://rewind.dx.computer";
+export const REWIND_NAME = "rewind.dx.computer";
 export const REWIND_FLOW: string[] = flow([
   "tttttt",
   "h",
