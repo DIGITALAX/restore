@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Nerd Semi";
+  font-weight: 400;
+  src: url("/fonts/3270NerdFont-SemiCondensed.ttf");
+}
+
+@font-face {
+  font-family: "Dos";
+  font-weight: 400;
+  src: url("/fonts/Dos.ttf");
+  unicode-range: U+0000-007F;
+}
+
+@font-face {
+  font-family: "Vcr";
+  src: url("/fonts/Vcr.ttf");
+}
+
+@theme {
+  --font-nerd: "Nerd Semi", ui-monospace, Menlo, monospace;
+  --font-dos: "Dos", "Nerd Semi", ui-monospace, Menlo, monospace;
+
+  --color-offBlack: #cfc6ff;
+  --color-midWhite: #06040e;
+  --color-brille: #e8ff0b;
+}
+
+.caja {
+  width: min(70vmin, 640px);
+  height: min(70vmin, 640px);
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 0 46px rgba(150, 120, 255, 0.14));
+  transition: width 0.35s ease, height 0.35s ease;
+}
+
+.caja-big {
+  width: min(98vmin, 1040px);
+  height: min(98vmin, 1040px);
+}
+
+.caja-screen {
+  position: absolute;
+  left: 11.6%;
+  top: 16.3%;
+  width: 76.4%;
+  height: 56.4%;
+}
+
+.caja-glint {
+  position: absolute;
+  width: 5%;
+  height: 5%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background-image: radial-gradient(
+      circle,
+      rgba(236, 255, 244, 0.95) 0%,
+      rgba(200, 185, 255, 0.5) 16%,
+      rgba(200, 185, 255, 0) 60%
+    ),
+    linear-gradient(
+      to right,
+      rgba(236, 255, 244, 0) 0%,
+      rgba(236, 255, 244, 0.9) 50%,
+      rgba(236, 255, 244, 0) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(236, 255, 244, 0) 0%,
+      rgba(236, 255, 244, 0.9) 50%,
+      rgba(236, 255, 244, 0) 100%
+    );
+  background-size: 100% 100%, 100% 4%, 4% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  animation: caja-twinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes caja-twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+.crt {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9% / 12%;
+  background-image: radial-gradient(
+    ellipse at 50% 46%,
+    #2a1f5c 0%,
+    #100b26 52%,
+    #030208 100%
+  );
+  box-shadow: inset 0 0 70px 26px rgba(0, 0, 0, 0.95),
+    inset 0 0 14px rgba(190, 170, 255, 0.4);
+  color: #ece8ff;
+  animation: crt-flicker 6s steps(1) infinite;
+}
+
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.42) 3px
+  );
+}
+
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(200, 185, 255, 0) 0%,
+      rgba(200, 185, 255, 0.09) 50%,
+      rgba(200, 185, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse at 24% 12%,
+      rgba(217, 255, 233, 0.14) 0%,
+      rgba(217, 255, 233, 0) 42%
+    );
+  background-size: 100% 34%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: crt-roll 7s linear infinite;
+}
+
+.crt-glow {
+  filter: blur(0.4px) brightness(1.22) contrast(1.08);
+  text-shadow: 0 0 1px #ffffff, 0 0 6px rgba(190, 170, 255, 0.95),
+    0 0 18px rgba(150, 120, 255, 0.7), 0 0 42px rgba(150, 120, 255, 0.4);
+}
+
+.crt-on {
+  background-color: #ece8ff;
+  color: #0b0620;
+  text-shadow: none;
+  box-shadow: 0 0 16px rgba(190, 170, 255, 0.95),
+    0 0 40px rgba(150, 120, 255, 0.5);
+}
+
+@media (max-width: 639px) {
+  .caja,
+  .caja.caja-big {
+    position: absolute;
+    left: -11.3vw;
+    top: -20.9dvh;
+    width: 123vw;
+    height: 152.5dvh;
+    filter: none;
+    transition: none;
+  }
+
+  .crt {
+    border-radius: 7% / 4.5%;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #cfc6ff;
+  border: 2px solid #06040e;
+  border-radius: 0;
+  box-shadow: 0 0 6px rgba(150, 120, 255, 0.7);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #f4f1ff;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cfc6ff #06040e;
+  }
+}
+
+@keyframes crt-roll {
+  from {
+    background-position: 0 -40%, 0 0;
+  }
+  to {
+    background-position: 0 140%, 0 0;
+  }
+}
+
+@keyframes crt-flicker {
+  0% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.96;
+  }
+  48% {
+    opacity: 1;
+  }
+  83% {
+    opacity: 0.94;
+  }
+  84% {
+    opacity: 1;
+  }
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #06040e;
+  color: #cfc6ff;
+  font-family: "Nerd Semi", ui-monospace, Menlo, monospace;
+}
